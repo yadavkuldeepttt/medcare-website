@@ -5,7 +5,7 @@ import { adminApi } from "../../lib/adminApi";
 import { Button } from "../../components/primitives";
 import Pagination from "../../components/Pagination";
 import AvailabilityIndicator from "../../components/AvailabilityIndicator";
-import { TextField, SelectField } from "./fields";
+import { TextField, SelectField, FormSection, inputCls } from "./fields";
 import { compositionText } from "../../lib/medicine";
 
 const STATUSES = ["in_stock", "low", "out_of_stock"];
@@ -28,62 +28,84 @@ function ItemForm({ kind, initial, categories, onSave, onCancel, busy }) {
   };
 
   return (
-    <form onSubmit={submit} className="space-y-5 border border-forest bg-white p-5 sm:p-7">
-      <h3 className="font-heading text-lg font-bold">
-        {kind === "stock" ? (isNew ? t("admin.newMedicine") : t("admin.editMedicine")) : isNew ? t("admin.newProduct") : t("admin.editProduct")}
-      </h3>
-
-      {kind === "stock" ? (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <TextField label={t("admin.f.brand")} value={f.brand} onChange={set("brand")} required />
-          <TextField label={t("admin.f.generic")} value={f.generic} onChange={set("generic")} hint={t("admin.f.genericHint")} />
-          <fieldset className="space-y-3 sm:col-span-2">
-            <legend className="label">{t("admin.f.composition")}</legend>
-            {f.composition.map((c, i) => (
-              <div key={i} className="grid grid-cols-[1fr_9rem_auto] items-end gap-3">
-                <TextField label={t("admin.f.ingredient")} value={c.name} onChange={setIng(i, "name")} placeholder="Paracetamol" />
-                <TextField label={t("admin.f.ingStrength")} value={c.strength} onChange={setIng(i, "strength")} placeholder="500 mg" />
-                <button type="button" onClick={() => setF((s) => ({ ...s, composition: s.composition.filter((_, j) => j !== i) }))} aria-label={t("admin.f.removeIngredient")} className="grid size-11 place-items-center text-muted hover:text-amber-ink">
-                  <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M3 3l10 10M13 3L3 13" /></svg>
-                </button>
-              </div>
-            ))}
-            {f.composition.length < 8 && (
-              <button type="button" onClick={() => setF((s) => ({ ...s, composition: [...s.composition, { name: "", strength: "" }] }))} className="link-u text-sm font-semibold text-forest">
-                + {t("admin.f.addIngredient")}
-              </button>
-            )}
-          </fieldset>
-          <TextField label={t("admin.f.combined")} value={f.strength} onChange={set("strength")} placeholder="50/500 mg" />
-          <TextField label={t("admin.f.form")} value={f.form} onChange={set("form")} list="forms" />
-          <TextField label={t("admin.f.pack")} value={f.pack} onChange={set("pack")} placeholder="Strip of 10 tablets" />
-          <TextField label={t("admin.f.manufacturer")} value={f.manufacturer} onChange={set("manufacturer")} />
-          <label className="flex items-start gap-3 sm:col-span-2">
-            <input type="checkbox" checked={f.verified === true} onChange={(e) => set("verified")(e.target.checked)} className="mt-1 size-5 accent-[#123C32]" />
-            <span className="text-sm leading-relaxed">{t("admin.f.verified")}<span className="block text-xs text-muted">{t("admin.f.verifiedHint")}</span></span>
-          </label>
-          <datalist id="forms">
-            {["Tablet", "Capsule", "Syrup", "Gel", "Cream", "Lotion", "Inhaler", "Sachet", "Solution", "Injection", "Drops"].map((x) => <option key={x} value={x} />)}
-          </datalist>
-        </div>
-      ) : (
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-          <TextField label={t("admin.f.name")} value={f.name} onChange={set("name")} required />
-          <TextField label={t("admin.f.description")} value={f.description} onChange={set("description")} />
-          <TextField label={t("admin.f.nameHi")} value={f.name_hi} onChange={set("name_hi")} lang="hi" />
-          <TextField label={t("admin.f.descHi")} value={f.description_hi} onChange={set("description_hi")} lang="hi" />
-        </div>
-      )}
-
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <SelectField label={t("admin.f.category")} value={f.category} onChange={set("category")} options={categories.map((c) => ({ value: c, label: tx(c) }))} />
-        <SelectField label={t("admin.f.status")} value={f.status} onChange={set("status")} options={STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))} />
+    <form onSubmit={submit} className="space-y-5 border-2 border-forest bg-ivory p-4 shadow-[0_24px_48px_-32px_rgba(18,60,50,0.5)] sm:p-6">
+      <div className="flex items-center justify-between gap-4">
+        <h3 className="font-heading text-xl font-bold tracking-tight">
+          {kind === "stock" ? (isNew ? t("admin.newMedicine") : t("admin.editMedicine")) : isNew ? t("admin.newProduct") : t("admin.editProduct")}
+        </h3>
+        <button type="button" onClick={onCancel} aria-label={t("admin.cancel")} className="grid size-10 place-items-center text-muted transition-colors hover:text-forest">
+          <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M3 3l10 10M13 3L3 13" /></svg>
+        </button>
       </div>
 
-      <p className="text-xs text-muted">{t("admin.autoDate")}</p>
-      <div className="flex flex-wrap gap-3">
+      {kind === "stock" ? (
+        <>
+          <FormSection index="01" title="Name">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <TextField label={t("admin.f.brand")} value={f.brand} onChange={set("brand")} required />
+              <TextField label={t("admin.f.generic")} value={f.generic} onChange={set("generic")} hint={t("admin.f.genericHint")} />
+            </div>
+          </FormSection>
+
+          <FormSection index="02" title={t("admin.f.composition")} hint="One row per active ingredient, each with its own strength.">
+            <div className="space-y-3">
+              {f.composition.map((c, i) => (
+                <div key={i} className="grid grid-cols-[1fr_auto] items-end gap-3 border border-line bg-ivory p-3 sm:grid-cols-[1fr_11rem_auto]">
+                  <TextField label={t("admin.f.ingredient")} value={c.name} onChange={setIng(i, "name")} placeholder="Paracetamol" className="col-span-2 sm:col-span-1" />
+                  <TextField label={t("admin.f.ingStrength")} value={c.strength} onChange={setIng(i, "strength")} placeholder="500 mg" />
+                  <button type="button" onClick={() => setF((s) => ({ ...s, composition: s.composition.filter((_, j) => j !== i) }))} aria-label={t("admin.f.removeIngredient")} className="grid size-11 place-items-center border border-line bg-white text-muted transition-colors hover:border-amber-dot hover:text-amber-ink">
+                    <svg viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden><path d="M3 3l10 10M13 3L3 13" /></svg>
+                  </button>
+                </div>
+              ))}
+            </div>
+            {f.composition.length < 8 && (
+              <button type="button" onClick={() => setF((s) => ({ ...s, composition: [...s.composition, { name: "", strength: "" }] }))} className="inline-flex h-10 items-center gap-2 border border-dashed border-forest/40 px-4 text-sm font-semibold text-forest transition-colors hover:border-emerald hover:bg-mint">
+                <span aria-hidden className="text-lg leading-none">+</span> {t("admin.f.addIngredient")}
+              </button>
+            )}
+            <TextField label={t("admin.f.combined")} value={f.strength} onChange={set("strength")} placeholder="50/500 mg" />
+          </FormSection>
+
+          <FormSection index="03" title="Form, pack and maker">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <TextField label={t("admin.f.form")} value={f.form} onChange={set("form")} list="forms" />
+              <TextField label={t("admin.f.pack")} value={f.pack} onChange={set("pack")} placeholder="Strip of 10 tablets" />
+              <TextField label={t("admin.f.manufacturer")} value={f.manufacturer} onChange={set("manufacturer")} className="sm:col-span-2" />
+            </div>
+            <datalist id="forms">
+              {["Tablet", "Capsule", "Syrup", "Gel", "Cream", "Lotion", "Inhaler", "Sachet", "Solution", "Injection", "Drops"].map((x) => <option key={x} value={x} />)}
+            </datalist>
+          </FormSection>
+        </>
+      ) : (
+        <FormSection index="01" title="Details">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <TextField label={t("admin.f.name")} value={f.name} onChange={set("name")} required />
+            <TextField label={t("admin.f.description")} value={f.description} onChange={set("description")} />
+            <TextField label={t("admin.f.nameHi")} value={f.name_hi} onChange={set("name_hi")} lang="hi" />
+            <TextField label={t("admin.f.descHi")} value={f.description_hi} onChange={set("description_hi")} lang="hi" />
+          </div>
+        </FormSection>
+      )}
+
+      <FormSection index={kind === "stock" ? "04" : "02"} title="Listing">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <SelectField label={t("admin.f.category")} value={f.category} onChange={set("category")} options={categories.map((c) => ({ value: c, label: tx(c) }))} />
+          <SelectField label={t("admin.f.status")} value={f.status} onChange={set("status")} options={STATUSES.map((s) => ({ value: s, label: t(`status.${s}`) }))} />
+        </div>
+        {kind === "stock" && (
+          <label className="flex cursor-pointer items-start gap-3 border border-line bg-ivory p-4 transition-colors hover:border-emerald">
+            <input type="checkbox" checked={f.verified === true} onChange={(e) => set("verified")(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-[#123C32]" />
+            <span className="text-sm font-semibold leading-snug">{t("admin.f.verified")}<span className="mt-1 block text-xs font-normal text-muted">{t("admin.f.verifiedHint")}</span></span>
+          </label>
+        )}
+      </FormSection>
+
+      <div className="flex flex-wrap items-center gap-3">
         <Button type="submit" disabled={busy}>{busy ? t("admin.saving") : t("admin.save")}</Button>
         <Button variant="outline" onClick={onCancel}>{t("admin.cancel")}</Button>
+        <p className="text-xs text-muted sm:ml-2">{t("admin.autoDate")}</p>
       </div>
     </form>
   );
@@ -157,7 +179,7 @@ export default function ItemsEditor({ kind, onFlash }) {
             id={`q-${kind}`}
             value={q}
             onChange={(e) => { setQ(e.target.value); setPage(1); }}
-            className="mt-1.5 h-11 w-full border-b-2 border-forest/50 bg-white px-3 outline-none transition-colors focus:border-emerald"
+            className={`mt-2 ${inputCls}`}
           />
         </div>
         <div className="flex items-center justify-between gap-4 sm:justify-end">
@@ -166,9 +188,9 @@ export default function ItemsEditor({ kind, onFlash }) {
         </div>
       </div>
 
-      <ul className="border-t border-forest">
+      <ul className="space-y-3">
         {shown.map((m) => (
-          <li key={m.id} className="grid grid-cols-1 gap-3 border-b border-line py-4 md:grid-cols-[1fr_auto] md:items-center">
+          <li key={m.id} className="grid grid-cols-1 gap-4 border border-line bg-white p-4 transition-colors hover:border-forest/40 sm:p-5 md:grid-cols-[1fr_auto] md:items-center">
             <div className="min-w-0">
               <p className="font-heading text-[17px] font-bold leading-snug">{labelOf(m)}</p>
               <p className="mt-0.5 text-[13px] text-muted">

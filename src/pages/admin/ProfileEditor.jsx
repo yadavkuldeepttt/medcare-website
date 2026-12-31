@@ -56,7 +56,7 @@ export default function ProfileEditor({ onFlash }) {
   };
 
   return (
-    <form onSubmit={submit} className="space-y-10">
+    <form onSubmit={submit} className="mx-auto max-w-4xl space-y-6">
       <Notice tone="plain">{t("admin.p.hiNote")}</Notice>
 
       <FormSection title={t("admin.p.section.pharmacy")}>
@@ -83,7 +83,7 @@ export default function ProfileEditor({ onFlash }) {
 
       <FormSection title={t("admin.p.section.licences")}>
         {p.licences.map((l, i) => (
-          <div key={i} className="space-y-5 border border-line bg-white p-4 sm:p-5">
+          <div key={i} className="space-y-5 border border-line bg-ivory p-4 sm:p-5">
             <div className="flex items-center justify-between">
               <p className="label">{t("admin.p.licenceN", { n: i + 1 })}</p>
               {p.licences.length > 1 && (
@@ -125,7 +125,7 @@ export default function ProfileEditor({ onFlash }) {
         </label>
       </FormSection>
 
-      <div className="sticky bottom-0 -mx-5 border-t border-line bg-ivory/95 px-5 py-4 backdrop-blur sm:mx-0 sm:px-0">
+      <div className="sticky bottom-0 z-10 -mx-5 border-t border-line bg-ivory/95 px-5 py-4 backdrop-blur sm:mx-0 sm:px-0">
         <Button type="submit" disabled={busy}>{busy ? t("admin.saving") : t("admin.save")}</Button>
       </div>
     </form>

@@ -7,6 +7,7 @@ import LanguageSwitch from "../components/LanguageSwitch";
 import ItemsEditor from "./admin/ItemsEditor";
 import ProfileEditor from "./admin/ProfileEditor";
 import PublishPanel from "./admin/PublishPanel";
+import { inputCls } from "./admin/fields";
 
 function LoginForm({ onDone }) {
   const { t } = useT();
@@ -29,7 +30,7 @@ function LoginForm({ onDone }) {
   };
 
   return (
-    <form onSubmit={submit} className="mx-auto max-w-sm space-y-6">
+    <form onSubmit={submit} className="mx-auto max-w-md space-y-6 border border-line bg-white p-6 shadow-[0_24px_48px_-32px_rgba(18,60,50,0.4)] sm:p-8">
       <h2 className="h-section">{t("admin.signinTitle")}</h2>
       <label className="block">
         <span className="label">{t("admin.password")}</span>
@@ -39,7 +40,7 @@ function LoginForm({ onDone }) {
           onChange={(e) => setPw(e.target.value)}
           autoComplete="current-password"
           autoFocus
-          className="mt-1.5 h-12 w-full border-b-2 border-forest bg-white px-3 text-base outline-none transition-colors focus:border-emerald"
+          className={`mt-2 ${inputCls} h-12`}
         />
       </label>
       {err && <p role="alert" className="border-l-2 border-amber-dot bg-amber-dot/[0.07] py-2.5 pl-3 text-sm">{err}</p>}
@@ -72,17 +73,15 @@ function Dashboard({ onSignOut }) {
         </div>
       </div>
 
-      <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0" role="tablist">
-        <div className="flex min-w-max gap-7 border-b border-line">
+      <div className="-mx-5 mt-6 overflow-x-auto px-5 no-scrollbar sm:mx-0 sm:px-0">
+        <div role="tablist" className="inline-flex min-w-max border border-line bg-white p-1">
           {TABS.map((k) => (
             <button
               key={k}
               role="tab"
               aria-selected={tab === k}
               onClick={() => setTab(k)}
-              className={`relative whitespace-nowrap py-4 text-sm font-semibold transition-colors after:absolute after:inset-x-0 after:-bottom-px after:h-0.5 after:bg-emerald after:transition-transform ${
-                tab === k ? "text-forest after:scale-x-100" : "text-muted after:scale-x-0 hover:text-ink"
-              }`}
+              className={`whitespace-nowrap px-5 py-2.5 text-sm font-semibold transition-all active:scale-95 ${tab === k ? "bg-forest text-white" : "text-muted hover:text-ink"}`}
             >
               {t(`admin.tab.${k}`)}
             </button>
