@@ -1,0 +1,21 @@
+{
+  "isDemo": true,
+  "categories": ["Health devices", "First aid", "Personal care", "Baby & mother"],
+  "items": [
+    { "id": "p01", "name": "Digital thermometer", "description": "Oral and underarm, fast read.", "category": "Health devices", "status": "in_stock", "updated": "2026-12-28" },
+    { "id": "p02", "name": "Blood pressure monitor", "description": "Upper-arm, automatic inflation.", "category": "Health devices", "status": "low", "updated": "2026-12-28" },
+    { "id": "p03", "name": "Blood glucose meter", "description": "Meter with test-strip compatibility.", "category": "Health devices", "status": "in_stock", "updated": "2026-12-21" },
+    { "id": "p04", "name": "Pulse oximeter", "description": "Fingertip, battery operated.", "category": "Health devices", "status": "out_of_stock", "updated": "2026-12-28" },
+    { "id": "p05", "name": "Adhesive bandages", "description": "Assorted sizes, pack of 100.", "category": "First aid", "status": "in_stock", "updated": "2026-12-28" },
+    { "id": "p06", "name": "Sterile gauze and cotton", "description": "Individually wrapped dressings.", "category": "First aid", "status": "in_stock", "updated": "2026-12-28" },
+    { "id": "p07", "name": "Crepe bandage", "description": "Elastic support bandage, 10 cm.", "category": "First aid", "status": "low", "updated": "2026-12-21" },
+    { "id": "p08", "name": "Antiseptic wipes", "description": "Alcohol-based, single use.", "category": "First aid", "status": "in_stock", "updated": "2026-12-28" },
+    { "id": "p09", "name": "Hand sanitiser", "description": "Alcohol-based gel, 250 ml.", "category": "Personal care", "status": "in_stock", "updated": "2026-12-28" },
+    { "id": "p10", "name": "Disposable face masks", "description": "3-ply, box of 50.", "category": "Personal care", "status": "in_stock", "updated": "2026-12-21" },
+    { "id": "p11", "name": "Sunscreen lotion", "description": "SPF 30, broad spectrum.", "category": "Personal care", "status": "low", "updated": "2026-12-28" },
+    { "id": "p12", "name": "Oral care kit", "description": "Toothbrush, paste and floss.", "category": "Personal care", "status": "in_stock", "updated": "2026-12-28" },
+    { "id": "p13", "name": "Baby feeding bottle", "description": "BPA-free, 250 ml.", "category": "Baby & mother", "status": "in_stock", "updated": "2026-12-28" },
+    { "id": "p14", "name": "Baby diapers", "description": "Medium, pack of 40.", "category": "Baby & mother", "status": "out_of_stock", "updated": "2026-12-28" },
+    { "id": "p15", "name": "Maternity pads", "description": "Pack of 10, extra absorbent.", "category": "Baby & mother", "status": "in_stock", "updated": "2026-12-21" }
+  ]
+}

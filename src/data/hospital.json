@@ -1,0 +1,19 @@
+{
+  "isDemo": true,
+  "facility": "MedCare Hospital Pharmacy (DEMO)",
+  "lastUpdated": "2026-12-28",
+  "items": [
+    { "id": "h01", "manufacturer": "Norvale Pharma", "brand": "Febrocet 500", "generic": "Paracetamol 500 mg", "ptr": 14.2, "ptc": 18.5 },
+    { "id": "h02", "manufacturer": "Kestrel Lifesciences", "brand": "Amoxivan 500", "generic": "Amoxicillin 500 mg", "ptr": 61.0, "ptc": 79.0 },
+    { "id": "h03", "manufacturer": "Aurum Remedies", "brand": "Azithra 500", "generic": "Azithromycin 500 mg", "ptr": 88.4, "ptc": 115.0 },
+    { "id": "h04", "manufacturer": "Veridian Labs", "brand": "Glucomet 500", "generic": "Metformin 500 mg", "ptr": 17.6, "ptc": 23.0 },
+    { "id": "h05", "manufacturer": "Norvale Pharma", "brand": "Amlocor 5", "generic": "Amlodipine 5 mg", "ptr": 21.3, "ptc": 28.0 },
+    { "id": "h06", "manufacturer": "Kestrel Lifesciences", "brand": "Telmira 40", "generic": "Telmisartan 40 mg", "ptr": 52.8, "ptc": 69.0 },
+    { "id": "h07", "manufacturer": "Aurum Remedies", "brand": "Atorvex 10", "generic": "Atorvastatin 10 mg", "ptr": 46.1, "ptc": 60.0 },
+    { "id": "h08", "manufacturer": "Veridian Labs", "brand": "Pantora 40", "generic": "Pantoprazole 40 mg", "ptr": 58.9, "ptc": 77.0 },
+    { "id": "h09", "manufacturer": "Norvale Pharma", "brand": "Cetrizen 10", "generic": "Cetirizine 10 mg", "ptr": 9.4, "ptc": 12.5 },
+    { "id": "h10", "manufacturer": "Kestrel Lifesciences", "brand": "Ondavo 4", "generic": "Ondansetron 4 mg", "ptr": 24.7, "ptc": 32.0 },
+    { "id": "h11", "manufacturer": "Aurum Remedies", "brand": "Calvita D3", "generic": "Calcium carbonate + Vitamin D3", "ptr": 67.5, "ptc": 88.0 },
+    { "id": "h12", "manufacturer": "Veridian Labs", "brand": "Cobalamin Forte", "generic": "Methylcobalamin 1500 mcg", "ptr": 71.2, "ptc": 93.0 }
+  ]
+}

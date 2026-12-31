@@ -1,0 +1,44 @@
+{
+  "isDemo": true,
+  "name": "MedCare Pharmacy",
+  "city": "Lucknow",
+  "state": "Uttar Pradesh",
+  "address": {
+    "lines": ["DEMO Premises No. 00, Sample Marg", "Near Demo Chauraha, Lucknow"],
+    "city": "Lucknow",
+    "state": "Uttar Pradesh",
+    "pin": "226001"
+  },
+  "licenceHolder": "Demo Proprietor",
+  "licences": [
+    {
+      "id": "lic-20",
+      "form": "Form 20",
+      "number": "DEMO-20-0001",
+      "scope": "Retail drug licence (Form 20)"
+    },
+    {
+      "id": "lic-21",
+      "form": "Form 21",
+      "number": "DEMO-21-0001",
+      "scope": "Retail drug licence (Form 21)"
+    }
+  ],
+  "pharmacist": {
+    "name": "Demo Registered Pharmacist",
+    "registrationNumber": "DEMO-UP-0001",
+    "council": "Pharmacy Council registration",
+    "photo": null
+  },
+  "optionalBusiness": {
+    "phone": "+91 00000 00000",
+    "email": "hello@medcare-demo.example",
+    "hours": "Mon – Sat · 9:00 am – 9:00 pm",
+    "note": "Optional business information. Not part of the reported regulatory disclosures."
+  },
+  "stockUpdate": {
+    "lastUpdated": "2026-12-28",
+    "nextDue": "2027-01-04",
+    "cadence": "Weekly"
+  }
+}
